@@ -9,11 +9,11 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/o/opentelemetry-instrumentation-kafka-python/opentelemetry_instrumentation_kafka_python-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/o/opentelemetry-instrumentation-kafka-python/opentelemetry_instrumentation_kafka_python-${{ version }}.tar.gz
   sha256: 082a7aca52489dd9b9bd479227a7dbe36edc20e9edf461b15eac1216ea49e63e
 
 build:
-  number: 0
+  number: 1
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
@@ -24,9 +24,9 @@ requirements:
     - hatchling
   run:
     - python >=${{ python_min }}
-    - opentelemetry-api >=1.5,<2.dev0
-    - opentelemetry-instrumentation ==${{ version }}
-    - opentelemetry-semantic-conventions ==${{ version }}
+    - opentelemetry-api ~=1.5
+    - opentelemetry-instrumentation ==0.67b1
+    - opentelemetry-semantic-conventions ==0.67b1
     - kafka-python >=2.0,<3.0
 
 tests:
